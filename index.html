@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elementos de Métrica Española — Guía de Estudio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #f9f7f4; color: #1a1a1a; }
+
+  header {
+    background: #2c2060;
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+  }
+  header h1 { font-size: 1.9rem; font-weight: normal; letter-spacing: 0.02em; margin-bottom: 0.4rem; }
+  header p { font-size: 1rem; color: #c8c4f0; font-style: italic; }
+
+  nav {
+    background: #3c3489;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  nav a {
+    color: #c8c4f0;
+    text-decoration: none;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.82rem;
+    font-family: Arial, sans-serif;
+    transition: background 0.15s, color 0.15s;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { background: #4e47a0; color: white; border-bottom-color: #a89ef0; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  .chapter {
+    margin-bottom: 3.5rem;
+    scroll-margin-top: 80px;
+  }
+  .chapter-tag { font-family: Arial, sans-serif; font-size: 0.72rem; font-weight: 700; color: #7f77dd; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+  .chapter-title { font-size: 1.7rem; font-weight: normal; color: #2c2060; margin-bottom: 0.6rem; border-bottom: 1px solid #d0cce8; padding-bottom: 0.5rem; }
+  .chapter-intro { font-size: 1rem; color: #444; line-height: 1.75; margin-bottom: 1.5rem; }
+
+  .section-label {
+    font-family: Arial, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 1.8rem 0 0.7rem;
+  }
+
+  /* Tables */
+  .syn-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 0.9rem; border: 1px solid #d0cce8; border-radius: 6px; overflow: hidden; }
+  .syn-table caption { background: #eeedfe; color: #3c3489; font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: 600; text-align: left; padding: 0.55rem 0.9rem; border-bottom: 1px solid #d0cce8; }
+  .syn-table th { background: #f4f3fc; color: #2c2060; font-family: Arial, sans-serif; font-size: 0.8rem; font-weight: 600; padding: 0.55rem 0.9rem; text-align: left; border-bottom: 1px solid #d0cce8; }
+  .syn-table td { padding: 0.55rem 0.9rem; vertical-align: top; border-bottom: 1px solid #ebe8f8; line-height: 1.5; }
+  .syn-table tr:last-child td { border-bottom: none; }
+  .syn-table td:first-child { font-weight: 600; color: #2c2060; background: #f9f8fd; white-space: nowrap; }
+  .syn-table tr:hover td { background: #f4f3fc; }
+  .mono { font-family: 'Courier New', monospace; font-size: 0.88rem; }
+
+  /* Concept cards */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin-bottom: 1.5rem; }
+  .card { background: white; border: 1px solid #d0cce8; border-radius: 6px; padding: 1rem; }
+  .card h4 { font-size: 0.95rem; color: #2c2060; margin-bottom: 0.4rem; }
+  .card p { font-size: 0.86rem; color: #555; line-height: 1.55; }
+
+  /* Examples */
+  .example { background: white; border-left: 4px solid #7f77dd; border-radius: 0 6px 6px 0; padding: 1rem 1.2rem; margin-bottom: 1.1rem; }
+  .example .ex-label { font-family: Arial, sans-serif; font-size: 0.7rem; font-weight: 700; color: #7f77dd; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .example .ex-verse { font-style: italic; line-height: 1.8; color: #222; margin-bottom: 0.4rem; }
+  .example .ex-note { font-size: 0.84rem; color: #666; font-style: normal; }
+
+  /* Rule list */
+  .rule-list { list-style: none; margin-bottom: 1.5rem; }
+  .rule-list li { display: flex; gap: 0.7rem; padding: 0.55rem 0; border-bottom: 1px solid #ebe8f8; font-size: 0.92rem; line-height: 1.5; }
+  .rule-list li:last-child { border-bottom: none; }
+  .rule-list li::before { content: "→"; color: #7f77dd; font-weight: bold; flex-shrink: 0; }
+
+  /* Tip */
+  .tip { background: #edf4fe; border: 1px solid #b5d4f4; border-radius: 6px; padding: 0.9rem 1.1rem; font-size: 0.88rem; color: #1a4a80; margin-bottom: 1.2rem; line-height: 1.6; }
+  .tip strong { font-weight: 700; }
+
+  /* Divider */
+  hr.chapter-divider { border: none; border-top: 2px solid #d0cce8; margin: 3rem 0; }
+
+  footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: #999; font-family: Arial, sans-serif; border-top: 1px solid #d0cce8; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Elementos de Métrica Española</h1>
+  <p>José Domínguez Caparrós — Guía de estudio completa</p>
+</header>
+
+<nav>
+  <a href="#cap1">Cap. 1 · La sílaba</a>
+  <a href="#cap2">Cap. 2 · El acento</a>
+  <a href="#cap3">Cap. 3 · La pausa</a>
+  <a href="#cap4">Cap. 4 · La rima</a>
+  <a href="#cap5">Cap. 5 · Verso regular</a>
+  <a href="#cap6">Cap. 6 · Verso irregular</a>
+  <a href="#cap7">Cap. 7 · Estrofas</a>
+  <a href="#cap8">Cap. 8 · Forma fija</a>
+  <a href="#cap9">Cap. 9 · Series</a>
+</nav>
+
+<main>
+
+<!-- ===== CAPÍTULO 1 ===== -->
+<section class="chapter" id="cap1">
+  <div class="chapter-tag">Capítulo 1</div>
+  <h2 class="chapter-title">La sílaba</h2>
+  <p class="chapter-intro">La sílaba es la unidad de medida del verso. El número de sílabas métricas no siempre coincide con el de la pronunciación gramatical: el sistema métrico aplica sus propias licencias (sinalefa, hiato, diéresis, sinéresis) y la regla del final de verso para ajustar el cómputo.</p>
+
+  <div class="section-label">Fenómenos vocálicos — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Vocales contiguas: unión vs. separación</caption>
+    <tr><th>Posición</th><th>Unión (−1 sílaba)</th><th>Separación (+1 sílaba)</th></tr>
+    <tr>
+      <td>Entre palabras distintas</td>
+      <td><strong>Sinalefa</strong> — las vocales forman una sola sílaba métrica</td>
+      <td><strong>Hiato / dialefa</strong> — se miden en sílabas distintas</td>
+    </tr>
+    <tr>
+      <td>Dentro de una misma palabra</td>
+      <td><strong>Diptongo / sinéresis</strong> — dos vocales en una sílaba</td>
+      <td><strong>Diéresis / azeuxis</strong> — el diptongo se divide</td>
+    </tr>
+  </table>
+
+  <div class="section-label">Los cuatro fenómenos en detalle</div>
+  <div class="card-grid">
+    <div class="card"><h4>Sinalefa</h4><p>Unión en una sílaba métrica de la vocal final de una palabra con la inicial de la siguiente. Es el fenómeno más frecuente y natural en castellano. Los signos de puntuación no la impiden.</p></div>
+    <div class="card"><h4>Hiato (dialefa)</h4><p>Lo contrario de la sinalefa: vocales en contacto entre palabras que se miden por separado. Lo favorece el acento muy marcado en la última sílaba del verso o del hemistiquio.</p></div>
+    <div class="card"><h4>Diéresis</h4><p>Separación en dos sílabas métricas de un diptongo dentro de una palabra. Ejemplo: <em>rü-i-na</em> (3 sílabas). Es un recurso culto y artificioso; se marca con crema (¨).</p></div>
+    <div class="card"><h4>Sinéresis</h4><p>Unión en una sílaba de dos vocales que normalmente no forman diptongo: <em>Or-feo → Or-féo</em> (bisílabo). Tiene con frecuencia valor estilístico específico.</p></div>
+  </div>
+
+  <div class="section-label">Regla del final de verso</div>
+  <table class="syn-table">
+    <caption>Equivalencia de finales agudos, llanos y esdrújulos</caption>
+    <tr><th>Tipo de final</th><th>Efecto en el cómputo</th><th>Ejemplo</th></tr>
+    <tr><td>Llano (modelo)</td><td>Medida normal. La tónica es la penúltima.</td><td><em>lu-na</em></td></tr>
+    <tr><td>Agudo (+1)</td><td>Se añade 1 sílaba al cómputo.</td><td><em>pa-sar</em> → cuenta como llano</td></tr>
+    <tr><td>Esdrújulo (−1)</td><td>Se resta 1 sílaba al cómputo.</td><td><em>ár-bo-les</em> → cuenta como llano</td></tr>
+  </table>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo — sinalefa (Lope de Vega)</div>
+    <div class="ex-verse">Daba sustento_a_un pajarillo_un día<br>Lucinda,_y por los hierros del portillo</div>
+    <div class="ex-note">Las marcas _ indican sinalefa. La coma no impide la unión vocálica (Lucinda,_y).</div>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo — diéresis (Góngora, Soledad Primera)</div>
+    <div class="ex-verse">temer rüina_o recelar fracaso</div>
+    <div class="ex-note"><em>Rü-i-na</em> = 3 sílabas métricas (diptongo deshecho). Sin diéresis serían 2 sílabas y el verso no cuadraría como endecasílabo.</div>
+  </div>
+
+  <div class="tip"><strong>Clave para aprender:</strong> la sílaba métrica ≠ sílaba gramatical. Antes de contar, aplica las licencias en orden: (1) identifica sinalefas, (2) marca hiatos forzados, (3) comprueba diéresis o sinéresis, (4) aplica la regla del final de verso.</div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- ===== CAPÍTULO 2 ===== -->
+<section class="chapter" id="cap2">
+  <div class="chapter-tag">Capítulo 2</div>
+  <h2 class="chapter-title">El acento</h2>
+  <p class="chapter-intro">El acento métrico organiza el ritmo del verso a través de la alternancia de sílabas tónicas y átonas. Mientras el acento prosódico pertenece a la lengua, el acento métrico pertenece al esquema del verso y puede diferir de aquel.</p>
+
+  <div class="section-label">Tipos de ritmo acentual — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Ritmos binarios y ternarios</caption>
+    <tr><th>Grupo</th><th>Nombre</th><th>Patrón (ó = tónica, o = átona)</th></tr>
+    <tr><td rowspan="2">Binarios (acento cada 2)</td><td>Trocaico</td><td class="mono">ó o ó o ó o ó o …</td></tr>
+    <tr><td>Yámbico</td><td class="mono">o ó o ó o ó o ó …</td></tr>
+    <tr><td rowspan="3">Ternarios (acento cada 3)</td><td>Dactílico</td><td class="mono">ó o o ó o o ó o o …</td></tr>
+    <tr><td>Anfibráquico</td><td class="mono">o ó o o ó o o ó o …</td></tr>
+    <tr><td>Anapéstico</td><td class="mono">o o ó o o ó o o ó …</td></tr>
+    <tr><td>Mixto</td><td colspan="2">Mezcla de ritmo binario y ternario en el mismo verso</td></tr>
+  </table>
+
+  <div class="section-label">Clases de acento métrico — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Función de cada acento dentro del verso</caption>
+    <tr><th>Tipo</th><th>Definición</th><th>Ejemplo</th></tr>
+    <tr><td>Rítmico</td><td>Ocupa la posición exigida por el esquema del verso. Es el acento esencial o constitutivo.</td><td>Acento en 6ª del endecasílabo heroico</td></tr>
+    <tr><td>Antirrítmico</td><td>Está en la sílaba inmediatamente contigua a un acento rítmico. Crea tensión expresiva.</td><td>Acento en 6ª de un octosílabo (contiguo al rítmico de 7ª)</td></tr>
+    <tr><td>Extrarrítmico</td><td>Interior, no exigido por el esquema, y no contiguo a otro rítmico. Aporta variedad y expresividad personal.</td><td>Acento en 3ª en un endecasílabo yámbico</td></tr>
+  </table>
+
+  <div class="section-label">Fenómenos especiales</div>
+  <div class="card-grid">
+    <div class="card"><h4>Acentuación rítmica</h4><p>Una sílaba gramaticalmente átona recibe acento métrico por exigencia del ritmo. Ej.: la preposición <em>de</em> acentuada en un decasílabo dactílico de Bécquer.</p></div>
+    <div class="card"><h4>Desacentuación rítmica</h4><p>Una sílaba gramaticalmente tónica pierde su acento por presión del esquema rítmico. Ej.: <em>soy</em>, <em>está</em>, <em>mí</em> en la rima XI de Bécquer.</p></div>
+    <div class="card"><h4>Verso polirrítmico</h4><p>En un poema se mezclan versos de distinto ritmo (trocaico, dactílico, mixto…). Es la manifestación habitual del octosílabo español.</p></div>
+    <div class="card"><h4>Verso monorrítmico</h4><p>Todos los versos siguen el mismo esquema acentual. La <em>Sonatina</em> de Darío es anapéstica de cabo a cabo.</p></div>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo trocaico — Espronceda, El diablo mundo</div>
+    <div class="ex-verse">¿Es verdad lo que ver creo? (1, 3, 6, 7)<br>¿Fue un ensueño lo que vi (1, 3, 7)<br>en mi loco devaneo? (3, 7)</div>
+    <div class="ex-note">Acentos en sílabas impares = ritmo trocaico. El acento en 6ª de "ver creo" es antirrítmico (contiguo al rítmico de 7ª).</div>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo yámbico — Garcilaso, Égloga I</div>
+    <div class="ex-verse">Por ti el silencio de la selva umbrosa, (2, 4, 8, 10)<br>por ti la verde hierba, el fresco viento, (2, 4, 6, 8, 10)</div>
+    <div class="ex-note">Todos los acentos en sílabas pares. El segundo verso es el más perfecto: acentúa TODAS las pares.</div>
+  </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- ===== CAPÍTULO 3 ===== -->
+<section class="chapter" id="cap3">
+  <div class="chapter-tag">Capítulo 3</div>
+  <h2 class="chapter-title">La pausa</h2>
+  <p class="chapter-intro">Todo verso está delimitado por pausas métricas que lo diferencian de la prosa. La pausa y la cesura no son lo mismo: producen efectos distintos sobre el cómputo silábico y la sinalefa.</p>
+
+  <div class="section-label">Pausa vs. cesura — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Diferencias fundamentales (distinción de Andrés Bello)</caption>
+    <tr><th>Propiedad</th><th>Pausa métrica</th><th>Cesura</th></tr>
+    <tr><td>Posición</td><td>Final de verso o entre hemistiquios del verso compuesto</td><td>Interior del verso (motivada por la sintaxis)</td></tr>
+    <tr><td>¿Permite sinalefa?</td><td>No</td><td>Sí</td></tr>
+    <tr><td>¿Hace equiv. finales?</td><td>Sí (agudo = llano = esdrújulo)</td><td>No</td></tr>
+    <tr><td>Naturaleza</td><td>Métrica (obligatoria)</td><td>Estilística (opcional)</td></tr>
+  </table>
+
+  <div class="section-label">El encabalgamiento</div>
+  <div class="card-grid">
+    <div class="card"><h4>Definición</h4><p>Desajuste entre la pausa versal y la pausa sintáctica: la pausa métrica divide un grupo de palabras que no admite pausa gramatical en su interior.</p></div>
+    <div class="card"><h4>Abrupto</h4><p>El grupo sintáctico dividido termina en la primera parte del verso encabalgado (antes de la 5ª sílaba). Mayor ruptura y expresividad.</p></div>
+    <div class="card"><h4>Suave</h4><p>El grupo sintáctico termina más adelante (después de la 5ª sílaba). La tensión se resuelve pronto y el efecto es de fluidez natural.</p></div>
+    <div class="card"><h4>Léxico (tmesis)</h4><p>La pausa de fin de verso divide una sola palabra en dos partes. Caso extremo y raro, usado con intención cómica o expresiva.</p></div>
+  </div>
+
+  <div class="section-label">Grupos sintácticos que generan encabalgamiento si se dividen</div>
+  <ul class="rule-list">
+    <li>Sustantivo + adjetivo</li>
+    <li>Sustantivo + complemento determinativo</li>
+    <li>Verbo + adverbio</li>
+    <li>Pronombre átono, preposición, conjunción, artículo + el elemento que sigue</li>
+    <li>Tiempos compuestos y perífrasis verbales</li>
+    <li>Palabras con su preposición</li>
+    <li>Oraciones adjetivas especificativas</li>
+  </ul>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo — encabalgamiento abrupto (Garcilaso, Égloga II)</div>
+    <div class="ex-verse">así aquejado yo de dolor tanto<br>que el alma abandonaba ya la <strong>humana</strong><br><strong>carne</strong>, solté la rienda al triste llanto</div>
+    <div class="ex-note">Encabalgamiento abrupto: "humana / carne" — el grupo sustantivo+adjetivo termina muy al inicio del verso siguiente.</div>
+  </div>
+
+  <div class="tip"><strong>Clave:</strong> el encabalgamiento es puramente estilístico; no lo regulan las normas métricas sino la voluntad del poeta. Crea tensión entre ritmo y sentido.</div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- ===== CAPÍTULO 4 ===== -->
+<section class="chapter" id="cap4">
+  <div class="chapter-tag">Capítulo 4</div>
+  <h2 class="chapter-title">La rima</h2>
+  <p class="chapter-intro">La rima es la igualdad o equivalencia de sonidos entre palabras a partir de la vocal acentuada. Estructura el poema, agrupa versos en estrofas e invita a relacionar palabras por su sonido y su sentido.</p>
+
+  <div class="section-label">Tipos de rima — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Consonante vs. asonante</caption>
+    <tr><th>Tipo</th><th>Qué se repite</th><th>Ejemplo</th></tr>
+    <tr><td>Consonante (rima perfecta)</td><td>Todos los sonidos desde la vocal tónica: vocales y consonantes</td><td><em>vida / herida / guarida</em></td></tr>
+    <tr><td>Asonante (rima parcial)</td><td>Solo las vocales desde la tónica (se ignoran semivocales y la sílaba postónica de esdrújulas)</td><td><em>palacio / espacio / labios</em> → a-o</td></tr>
+  </table>
+
+  <div class="section-label">Particularidades de la rima asonante</div>
+  <ul class="rule-list">
+    <li>En diptongos y triptongos solo cuentan las vocales plenas, no las semivocales. <em>doncella, feria, abierta</em> asuenan en <em>e-a</em>.</li>
+    <li>La esdrújula puede asonar con la llana: se ignora la vocal postónica. <em>escenas, trémulas, feria</em> → <em>e-a</em>.</li>
+    <li>Las palabras agudas solo riman en asonante con otras palabras agudas.</li>
+    <li>Las vocales i/u en posición final de llana o esdrújula equivalen a e/o respectivamente. <em>científico, virus, ímpetu</em> → <em>i-o</em>.</li>
+  </ul>
+
+  <div class="section-label">Disposición de la rima — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Formas de distribución más usadas</caption>
+    <tr><th>Nombre</th><th>Esquema</th><th>Uso típico</th></tr>
+    <tr><td>Abrazada</td><td class="mono">ABBA / abba</td><td>Cuarteto, redondilla, cuartetos del soneto</td></tr>
+    <tr><td>Cruzada o alterna</td><td class="mono">ABAB / abab</td><td>Serventesio, cuarteta</td></tr>
+    <tr><td>Continua o monorrima</td><td class="mono">AAAA</td><td>Cuaderna vía medieval</td></tr>
+    <tr><td>Pareada</td><td class="mono">AABB</td><td>Pareados, alejandrinos de Machado</td></tr>
+    <tr><td>Interna o al medio</td><td>Rima dentro del verso (entre hemistiquios o en posición interior sistemática)</td><td>Rima leonina; Garcilaso, Égloga 2ª (vv. 338-346)</td></tr>
+  </table>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo de rima asonante — Góngora (romance)</div>
+    <div class="ex-verse">Murmuraban los rocines<br>a la puerta de <em>palacio</em>,<br>no en sonorosos relinchos<br>(que no es ya muy de <em>caballos</em>),<br>sino en bestial idioma,<br>ni gruñendo ni <em>rifando</em></div>
+    <div class="ex-note">Los versos pares terminan en -a-o → rima asonante. Los impares quedan libres (–).</div>
+  </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- ===== CAPÍTULO 5 ===== -->
+<section class="chapter" id="cap5">
+  <div class="chapter-tag">Capítulo 5</div>
+  <h2 class="chapter-title">El verso regular y sus tipos</h2>
+  <p class="chapter-intro">La versificación regular (isosilábica) exige el mismo número de sílabas métricas en cada verso. Los versos de arte menor (2–8 sílabas) tienen acento libre en el interior; los de arte mayor (9 o más) definen tipos rítmicos precisos por la posición de sus acentos interiores.</p>
+
+  <div class="section-label">Arte menor — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Versos de 2 a 8 sílabas</caption>
+    <tr><th>Nombre</th><th>Sílabas</th><th>Acento obligatorio / ritmos habituales</th></tr>
+    <tr><td>Bisílabo</td><td>2</td><td>En 1ª</td></tr>
+    <tr><td>Trisílabo</td><td>3</td><td>En 2ª (anfibráquico)</td></tr>
+    <tr><td>Tetrasílabo</td><td>4</td><td>En 3ª; puede llevar otro en 1ª (trocaico)</td></tr>
+    <tr><td>Pentasílabo</td><td>5</td><td>En 4ª; adónico (1ª, 4ª) o yámbico (2ª, 4ª)</td></tr>
+    <tr><td>Hexasílabo</td><td>6</td><td>En 5ª; anfibráquico (2ª) o trocaico (impar)</td></tr>
+    <tr><td>Heptasílabo</td><td>7</td><td>En 6ª; yámbico, anapéstico o mixto</td></tr>
+    <tr><td>Octosílabo</td><td>8</td><td>En 7ª; trocaico, dactílico o mixto (el más usado de la lírica española)</td></tr>
+  </table>
+
+  <div class="section-label">Arte mayor — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Versos de 9 o más sílabas</caption>
+    <tr><th>Nombre</th><th>Sílabas</th><th>Tipos rítmicos principales</th></tr>
+    <tr><td>Eneasílabo</td><td>9</td><td>Acento en 8ª; esproncedaico (2ª,5ª), de canción (4ª), de gaita gallega (1ª,3ª,6ª), iriartino (3ª,6ª)</td></tr>
+    <tr><td>Decasílabo</td><td>10</td><td>Acento en 9ª; anapéstico/de himno (3ª,6ª); o compuesto 5+5 (asclepiadeo)</td></tr>
+    <tr><td>Endecasílabo</td><td>11</td><td>Acento en 10ª; heroico (6ª), sáfico (4ª,8ª), dactílico (4ª,7ª), de gaita gallega (1ª,4ª,7ª)</td></tr>
+    <tr><td>Dodecasílabo</td><td>12</td><td>Compuesto: 6+6 anfibráquico o trocaico; 7+5 (de seguidilla); ternario 3+3+3</td></tr>
+    <tr><td>Tridecasílabo</td><td>13</td><td>Anapéstico (3ª,6ª,9ª,12ª); alejandrino a la francesa de Iriarte (6ª,12ª)</td></tr>
+    <tr><td>Alejandrino</td><td>14 (7+7)</td><td>Acento en 6ª de cada hemistiquio; yámbico o anapéstico</td></tr>
+  </table>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo — endecasílabo heroico y sáfico (Garcilaso, Soneto XXIII)</div>
+    <div class="ex-verse">En tanto que de rosa y d'azucena (2, 6, 10: heroico)<br>con clara luz la tempestad serena; (2, 4, 8, 10: sáfico)<br>coged de vuestra alegre primavera (2, 6, 10: heroico)</div>
+    <div class="ex-note">El tipo fundamental del endecasílabo es yámbico; heroico y sáfico son variedades estilísticas. Siempre lleva al menos un acento interior en sílaba par.</div>
+  </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- ===== CAPÍTULO 6 ===== -->
+<section class="chapter" id="cap6">
+  <div class="chapter-tag">Capítulo 6</div>
+  <h2 class="chapter-title">El verso irregular y sus tipos</h2>
+  <p class="chapter-intro">La versificación irregular no fija el número de sílabas. Engloba cinco sistemas distintos, cada uno con su propio principio organizador. El único plenamente vivo hoy es el verso libre.</p>
+
+  <div class="section-label">Los cinco sistemas — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Tipos de versificación irregular</caption>
+    <tr><th>Tipo</th><th>Principio organizador</th><th>Ejemplos</th></tr>
+    <tr><td>Fluctuante</td><td>Variación silábica dentro de límites. No hay norma acentual interior fija.</td><td>Verso épico (Mio Cid), romance, seguidilla, serranilla, verso lírico medieval</td></tr>
+    <tr><td>Acentual</td><td>Intervalo fijo entre acentos; número de sílabas variable.</td><td>Verso de arte mayor (Juan de Mena): <span class="mono">o) ó o o Ó (o</span>; verso de gaita gallega</td></tr>
+    <tr><td>Libre</td><td>Sin límite de sílabas ni norma acentual. Ritmo de pensamiento, anáforas, paralelismos.</td><td>Aleixandre (<em>Unidad en ella</em>), Dámaso Alonso (<em>Insomnio</em>)</td></tr>
+    <tr><td>De cláusulas</td><td>Combinación de grupos silábico-acentuales (cláusulas) del mismo tipo rítmico.</td><td><em>Marcha triunfal</em> de Darío (cláusula anfibráquica), Salvador Rueda</td></tr>
+    <tr><td>Cuantitativo</td><td>Imitación de la métrica clásica (sílabas largas/breves). Intentos fracasados históricamente.</td><td>Sinibaldo de Mas, <em>Salutación del optimista</em> de Darío</td></tr>
+  </table>
+
+  <div class="section-label">Versos fluctuantes en detalle</div>
+  <div class="card-grid">
+    <div class="card"><h4>Verso épico (Mio Cid)</h4><p>Compuesto de dos hemistiquios con pausa. Oscila entre 10 y 20 sílabas (lo más frecuente: 13–15). Acento fijo solo al final de hemistiquio. Series monorrimas asonantes.</p></div>
+    <div class="card"><h4>Verso lírico medieval</h4><p>Simple, entre 7 y 9 sílabas. Acento en penúltima sílaba + uno o varios interiores en posición libre. Debates y poemas líricos juglarescos.</p></div>
+    <div class="card"><h4>Verso de romance</h4><p>Núcleo de 16 sílabas dividido en dos octosílabos. Los versos pares llevan rima asonante; los impares quedan libres.</p></div>
+    <div class="card"><h4>Verso de seguidilla</h4><p>Dos hemistiquios de distinta extensión: generalmente 7+5 con leve fluctuación. Base de la seguidilla estrófica.</p></div>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo — verso de arte mayor (Juan de Mena, Laberinto de Fortuna)</div>
+    <div class="ex-verse">Al muy prepotente don Juan el segundo,<br>(o ó o o Ó o o Ó o o Ó o)</div>
+    <div class="ex-note">Dos acentos interiores separados por dos sílabas átonas: ese intervalo fijo es lo esencial del verso acentual. El número de sílabas puede variar.</div>
+  </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- ===== CAPÍTULO 7 ===== -->
+<section class="chapter" id="cap7">
+  <div class="chapter-tag">Capítulo 7</div>
+  <h2 class="chapter-title">Combinaciones estróficas castellanas</h2>
+  <p class="chapter-intro">La estrofa es la unidad compositiva superior al verso. Se define por el número de versos, su medida y la disposición de la rima. Las principales estrofas castellanas se organizan de 2 a 10 versos.</p>
+
+  <div class="section-label">Estrofas de 2 a 5 versos — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Estrofas menores</caption>
+    <tr><th>Nombre</th><th>Esquema</th><th>Nota</th></tr>
+    <tr><td>Pareado</td><td class="mono">AA / aa</td><td>2 versos, igual o distinta medida, consonante o asonante</td></tr>
+    <tr><td>Terceto</td><td class="mono">ABA BCB … (encadenado)</td><td>Arte mayor; el encadenado es la forma culta</td></tr>
+    <tr><td>Tercetillo</td><td class="mono">a b a b c b …</td><td>Terceto en arte menor</td></tr>
+    <tr><td>Soleá</td><td class="mono">8a – a (asonante)</td><td>3 octosílabos; el 2º verso queda suelto</td></tr>
+    <tr><td>Copla / cantar</td><td class="mono">8 – a – a (asonante)</td><td>4 versos; los pares riman en asonante</td></tr>
+    <tr><td>Cuarteta</td><td class="mono">8abab</td><td>Arte menor; arte mayor = serventesio</td></tr>
+    <tr><td>Redondilla</td><td class="mono">8abba</td><td>Arte menor; arte mayor = cuarteto</td></tr>
+    <tr><td>Seguidilla</td><td class="mono">7– 5a 7– 5a</td><td>Asonante; origen popular</td></tr>
+    <tr><td>Quintilla</td><td>8, 2 rimas cons., sin 3 seguidas ni final en pareado</td><td>5 octosílabos; arte mayor = quinteto</td></tr>
+    <tr><td>Lira</td><td class="mono">7a 11B 7a 7b 11B</td><td>Garcilaso-Fray Luis de León</td></tr>
+  </table>
+
+  <div class="section-label">Estrofas de 6 a 10 versos — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Estrofas mayores</caption>
+    <tr><th>Nombre</th><th>Esquema</th><th>Nota</th></tr>
+    <tr><td>Copla manriqueña</td><td class="mono">8a 8b 4c 8a 8b 4c</td><td>Pie quebrado; las Coplas de Manrique</td></tr>
+    <tr><td>Cuaderna vía</td><td class="mono">14 AAAA</td><td>4 alejandrinos monorrimos; Berceo, mester de clerecía</td></tr>
+    <tr><td>Octava real</td><td class="mono">11 ABABABABCC</td><td>Poesía épica y lírica elevada; Garcilaso</td></tr>
+    <tr><td>Octava aguda</td><td>Arte mayor; 2 semiestrofas; rima aguda en 4º y 8º verso</td><td>Forma muy usada en el Romanticismo</td></tr>
+    <tr><td>Octavilla aguda</td><td>Octava aguda en arte menor</td><td><em>Canción del pirata</em>, Espronceda</td></tr>
+    <tr><td>Décima espinela</td><td class="mono">8 abba accddc</td><td>Pausa obligatoria tras 4º verso; Calderón</td></tr>
+    <tr><td>Copla real</td><td>10 octosílabos en dos quintillas con rimas independientes</td><td>También: quintilla doble o falsa décima</td></tr>
+    <tr><td>Ovillejo</td><td class="mono">aabbcccdddc</td><td>Octosílabo+quebrado; inventado por Cervantes</td></tr>
+  </table>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo — copla manriqueña (Jorge Manrique)</div>
+    <div class="ex-verse">Recuerde el alma dormida, (8a)<br>avive el seso y despierte, (8b)<br>contemplando (4c)<br>cómo se pasa la vida, (8a)<br>cómo se viene la muerte (8b)<br>tan callando; (4c)</div>
+    <div class="ex-note">Esquema 8a 8b 4c 8a 8b 4c. El verso quebrado (4 sílabas) es la mitad del octosílabo.</div>
+  </div>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo — décima espinela (Calderón, La vida es sueño)</div>
+    <div class="ex-verse">Apurar, cielos, pretendo (a)<br>ya que me tratáis así, (b)<br>qué delito cometí (b)<br>contra vosotros naciendo; (a)<br>[PAUSA]<br>aunque si nací, ya entiendo (a)<br>qué delito he cometido… (c)</div>
+    <div class="ex-note">Los cuatro primeros versos plantean el tema; la pausa separa; los seis siguientes lo desarrollan sin ideas nuevas.</div>
+  </div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- ===== CAPÍTULO 8 ===== -->
+<section class="chapter" id="cap8">
+  <div class="chapter-tag">Capítulo 8</div>
+  <h2 class="chapter-title">Composiciones de estructura fija</h2>
+  <p class="chapter-intro">Más allá de la estrofa, algunas formas tienen reglas que determinan el número exacto de estrofas y su relación entre sí. Se dividen en formas medievales (tradición hispánica) y formas italianas (Renacimiento).</p>
+
+  <div class="section-label">Formas medievales — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Zéjel, villancico, canción medieval, cosante</caption>
+    <tr><th>Forma</th><th>Partes</th><th>Característica distintiva</th></tr>
+    <tr><td>Zéjel</td><td>Estribillo (1–2 v.) + estrofa: mudanza (aaa) + verso de vuelta</td><td>Mudanza monorrima. Vuelta rima con el estribillo. Origen mozárabe.</td></tr>
+    <tr><td>Villancico</td><td>Cabeza (2–4 v.) + pie: 2 mudanzas simétricas (ab/ab) + vuelta (enlace + pareado)</td><td>La vuelta recoge la rima de la cabeza. La parte más estable son las dos mudanzas.</td></tr>
+    <tr><td>Canción medieval</td><td>Estribillo + copla (abba) + vuelta que repite rimas del estribillo</td><td>Una sola copla = un poema; varias coplas = el estribillo se repite tras cada una.</td></tr>
+    <tr><td>Cosante (paralelística)</td><td>Pareados de medida fluctuante + estribillo breve tras cada par</td><td>Cada pareado recoge y amplía el sentido del anterior. Forma popular.</td></tr>
+  </table>
+
+  <div class="section-label">Formas italianas — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Canción petrarquista, sextina, soneto</caption>
+    <tr><th>Forma</th><th>Estructura</th><th>Uso y nota</th></tr>
+    <tr><td>Canción italiana</td><td>Mínimo 3 estancias (9–20 versos de 7 y 11 sílabas) + remate. Estancia: fronte (2 pies) + sirima (eslabón + coda)</td><td>Todas las estancias tienen el mismo esquema de rima y distribución de versos.</td></tr>
+    <tr><td>Sextina</td><td>39 endecasílabos: 6 estrofas de 6 versos + remate de 3. Las 6 palabras-rima se reordenan en cada estrofa (orden 6,1,5,2,4,3)</td><td>Sin rima interior. El remate recoge las 6 palabras (una al medio y otra al final de cada verso).</td></tr>
+    <tr><td>Soneto</td><td>14 endecasílabos: 2 cuartetos (ABBAABBA) + 2 tercetos (distribución libre). Unidad temática obligatoria.</td><td>Los cuartetos desarrollan el tema; los tercetos traen el desenlace o la reflexión final.</td></tr>
+  </table>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo — soneto (Quevedo, Desde la Torre)</div>
+    <div class="ex-verse">Retirado en la paz de estos desiertos, (A)<br>con pocos, pero doctos libros juntos, (B)<br>vivo en conversación con los difuntos (B)<br>y escucho con mis ojos a los muertos. (A)<br><br>Si no siempre entendidos, siempre abiertos, (A)<br>o enmiendan, o fecundan mis asuntos; (B)<br>y en músicos callados contrapuntos (B)<br>al sueño de la vida hablan despiertos. (A)</div>
+    <div class="ex-note">Esquema del cuarteto: ABBA. Los tercetos desarrollan el concepto planteado en los cuartetos.</div>
+  </div>
+
+  <div class="tip"><strong>Diferencia clave villancico / zéjel:</strong> en el zéjel la mudanza es monorrima (aaa); en el villancico son dos mudanzas simétricas (ab / ab), lo que da mayor elaboración y simetría a la forma.</div>
+</section>
+
+<hr class="chapter-divider">
+
+<!-- ===== CAPÍTULO 9 ===== -->
+<section class="chapter" id="cap9">
+  <div class="chapter-tag">Capítulo 9</div>
+  <h2 class="chapter-title">Series no estróficas</h2>
+  <p class="chapter-intro">Algunas formas poéticas no son composiciones de estructura fija ni divisibles en estrofas simétricas. Se articulan en series: sucesiones abiertas de versos organizadas por la rima y el contenido.</p>
+
+  <div class="section-label">Formas no estróficas — cuadro sinóptico</div>
+  <table class="syn-table">
+    <caption>Formas tradicionales e italianas</caption>
+    <tr><th>Forma</th><th>Descripción</th><th>Uso y variantes</th></tr>
+    <tr><td>Serie épica</td><td>Número indefinido de versos fluctuantes con la misma rima asonante. El cambio de asonancia marca el paso de una serie a otra.</td><td>Poema de Mio Cid. Extensión relacionada con el contenido: más corta si hay acción viva, más larga en narración o descripción.</td></tr>
+    <tr><td>Romance</td><td>Serie indefinida de octosílabos. Los versos pares llevan rima asonante; los impares quedan libres.</td><td>Romancillo (&lt;7 síl.), endecha (7 síl.), romance heroico (11 síl.). Los primeros romances cultos usaban consonante.</td></tr>
+    <tr><td>Silva</td><td>Endecasílabos solos o mezclados con heptasílabos; rima consonante libre; puede haber versos sueltos. Imposible dividirla en estrofas simétricas.</td><td>Se adapta a cualquier tono y tema. Ampliada en el Modernismo con el alejandrino y otros versos.</td></tr>
+    <tr><td>Verso suelto (blanco)</td><td>Variedad de silva donde ningún verso lleva rima. Endecasílabos (o heptasílabos) sin rima.</td><td>Considerado más cercano al latín; usado en traducciones y asuntos heroicos. Requiere mayor cuidado del ritmo interno.</td></tr>
+    <tr><td>Verso libre moderno</td><td>Versificación irregular en serie no estrófica. Sin norma silábica ni acentual fija. Ritmo de pensamiento y figuras retóricas.</td><td>La forma viva más usada hoy. Heredero de la expansión modernista de la silva.</td></tr>
+  </table>
+
+  <div class="section-label">Sistema completo de versificación española</div>
+  <table class="syn-table">
+    <caption>Resumen integrador (caps. 5, 6 y 9)</caption>
+    <tr><th>Grupo</th><th>Subtipo</th><th>Principio</th></tr>
+    <tr><td rowspan="2">Versificación regular</td><td>Silábica (arte menor + compuestos)</td><td>Igualdad en el número de sílabas</td></tr>
+    <tr><td>Silabotónica (arte mayor simple)</td><td>Igualdad silábica + acentos en posiciones fijas</td></tr>
+    <tr><td rowspan="4">Versificación irregular</td><td>Tónica acentual</td><td>Intervalo fijo entre acentos</td></tr>
+    <tr><td>Silabotónica de cláusulas</td><td>Repetición de grupos rítmicos (cláusulas)</td></tr>
+    <tr><td>Fluctuante</td><td>Variación dentro de límites</td></tr>
+    <tr><td>Libre</td><td>Sin norma fija; ritmo de pensamiento</td></tr>
+  </table>
+
+  <div class="example">
+    <div class="ex-label">Ejemplo — romance (Góngora)</div>
+    <div class="ex-verse">Levantando blanca espuma, (–)<br>galeras de Barbarroja (a)<br>ligeras le daban caza (–)<br>a una pobre galeota (a)</div>
+    <div class="ex-note">Patrón: – a – a – a … Los octosílabos impares quedan libres. La rima asonante (-o-a) recorre toda la serie sin cambiar.</div>
+  </div>
+
+  <div class="tip"><strong>La única forma irregular viva hoy</strong> es el verso libre. Las demás (fluctuante, acentual, cuantitativa) tienen valor histórico. El romance, la silva y el verso suelto mantienen su vigencia dentro de la versificación regular o semirregular.</div>
+</section>
+
+</main>
+
+<footer>
+  Guía de estudio basada en <em>Elementos de Métrica Española</em> de José Domínguez Caparrós, Tirant lo Blanch, Valencia, 2005
+</footer>
+
+</body>
+</html>
